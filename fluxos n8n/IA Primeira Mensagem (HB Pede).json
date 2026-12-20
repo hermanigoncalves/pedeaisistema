@@ -1,5 +1,5 @@
 {
-  "name": "IA Primeira Mensagem (PedeAi)",
+  "name": "IA Primeira Mensagem (HB Pede)",
   "nodes": [
     {
       "parameters": {
@@ -274,7 +274,7 @@
             "telefone": "5511999999999",
             "restauranteId": "test-id-123",
             "mesaId": "99",
-            "restauranteNome": "PedeAi Demonstração",
+            "restauranteNome": "HB Pede Demonstração",
             "isFirstVisit": true,
             "visits": 1,
             "timestamp": "2026-05-08T23:01:59Z"

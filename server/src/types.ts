@@ -1,5 +1,5 @@
 // ============================================================
-// Tipos compartilhados — Backend PedeAi
+// Tipos compartilhados — Backend HB Pede
 // ============================================================
 
 /** Payload recebido pelo webhook da Evolution Go */

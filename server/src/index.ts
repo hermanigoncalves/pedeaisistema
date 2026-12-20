@@ -18,7 +18,7 @@ const app = Fastify({ logger: true });
 // Rotas públicas que NÃO passam pela validação de secret
 const PUBLIC_PATHS = new Set([
   '/health',
-  '/webhook/pedeai',
+  '/webhook/hb-pede',
   '/webhook/delivery',
   '/webhook',
   '/webhook/leadpedeaichegou',
@@ -54,7 +54,7 @@ async function main() {
   // Health check
   app.get('/health', async () => ({
     status: 'ok',
-    service: 'pedeai-backend',
+    service: 'hb-pede-backend',
     timestamp: new Date().toISOString(),
     version: '1.0.0',
   }));
@@ -86,7 +86,7 @@ async function main() {
 
   // Start
   await app.listen({ port: config.PORT, host: '0.0.0.0' });
-  console.log(`🚀 Sistema PedeAí (Salão & Delivery PRO) Backend rodando na porta ${config.PORT}`);
+  console.log(`🚀 Sistema HB Pede (Salão & Delivery PRO) Backend rodando na porta ${config.PORT}`);
   if (config.WEBHOOK_SECRET) {
     console.log('[Security] ✅ WEBHOOK_SECRET ativo — endpoints privados protegidos');
   } else {

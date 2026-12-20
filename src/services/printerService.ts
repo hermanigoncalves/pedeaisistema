@@ -349,7 +349,7 @@ const generateEscPosData = (
   add('\n\n');
   addCmd(COMMANDS.TEXT_CENTER);
   add('Obrigado pela preferencia!\n');
-  add('Sistema PedeAi\n\n\n\n');
+  add('Sistema HB Pede\n\n\n\n');
 
   // Cortar papel
   addCmd(COMMANDS.CUT);
@@ -370,7 +370,7 @@ const generateEscPosData = (
  */
 export const printViaWebBluetooth = async (
   pedido: PrintOrderData, 
-  restaurantName: string = 'PedeAí', 
+  restaurantName: string = 'HB Pede', 
   printerId: string = 'default',
   larguraBobina: '58mm' | '80mm' = '80mm'
 ) => {
@@ -579,7 +579,7 @@ export const generateTextCupom = (
   }
   
   out += `\nObrigado pela preferencia!\n`;
-  out += `Sistema PedeAi\n\n\n\n`;
+  out += `Sistema HB Pede\n\n\n\n`;
   return out;
 };
 
@@ -685,7 +685,7 @@ export const printViaBrowser = (
   <hr>
   <table>${itensHtml}${totalHtml}</table>
   ${obsHtml}
-  <div class="footer">Obrigado pela preferência!<br>Sistema PedeAí</div>
+  <div class="footer">Obrigado pela preferência!<br>Sistema HB Pede</div>
 </body>
 </html>`;
 

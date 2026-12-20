@@ -9,8 +9,8 @@ import { supabase } from '../adapters/supabaseAdapter';
 import { runAgent } from '../agents/pedeaiAgent';
 
 export function registerWebhookRoutes(app: FastifyInstance) {
-  // Webhook Principal PedeAI (Salão / Mesas / Delivery / Geral)
-  app.post('/webhook/pedeai', async (request, reply) => {
+  // Webhook Principal HB Pede (Salão / Mesas / Delivery / Geral)
+  app.post('/webhook/hb-pede', async (request, reply) => {
     return handleWebhookRequest(request, reply);
   });
 
@@ -40,7 +40,7 @@ export function registerWebhookRoutes(app: FastifyInstance) {
       }
     }
 
-    return reply.code(200).send({ success: true, message: 'Despacho processado pelo PedeAí' });
+    return reply.code(200).send({ success: true, message: 'Despacho processado pelo HB Pede' });
   });
 }
 
@@ -107,7 +107,7 @@ async function handleWebhookRequest(request: any, reply: any) {
     isGroup,
     pushName,
     session: payload.session || payload.instance,
-  }, `[WEBHOOK PEDEAI] Evento recebido`);
+  }, `[WEBHOOK HB PEDE] Evento recebido`);
 
   // 1. Só processa eventos de mensagem
   if (!isMessageEvent) {
@@ -330,8 +330,8 @@ async function handleWebhookRequest(request: any, reply: any) {
         }
       }
 
-      // 9. Executar o Agente IA PedeAí Unificado
-      log.warn('[PIPELINE] Executando Agente IA PedeAí...');
+      // 9. Executar o Agente IA HB Pede Unificado
+      log.warn('[PIPELINE] Executando Agente IA HB Pede...');
       const agentResponse = await runAgent(phone, collectedMessage, userData);
 
       log.warn(`[PIPELINE] Resposta IA: "${agentResponse.slice(0, 80)}"`);
@@ -346,7 +346,7 @@ async function handleWebhookRequest(request: any, reply: any) {
           await supabase.saveMensagem({
             restaurante_id: userData.id_restaurante,
             telefone: phone,
-            nome_contato: 'PedeAI',
+            nome_contato: 'HB Pede',
             conteudo: agentResponse,
             tipo: 'text',
             direcao: 'enviada',

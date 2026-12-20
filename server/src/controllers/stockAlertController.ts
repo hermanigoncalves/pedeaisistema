@@ -9,7 +9,7 @@ const LIMITE_ESTOQUE = 10;
 
 /**
  * Controller: Gerenciamento de Estoque (Cron)
- * Equivale ao workflow "IA Gerenciamento de Estoque (PedeAi)"
+ * Equivale ao workflow "IA Gerenciamento de Estoque (HB Pede)"
  * 
  * Roda periodicamente, verifica estoque baixo e envia alerta ao dono.
  */
@@ -52,7 +52,7 @@ export function startStockAlertCron() {
 
         const response = await model.invoke([
           new SystemMessage(
-            `Você é o Gestor de Estoque Inteligente da PedeAi. Sua função é enviar alertas urgentes e organizados para o dono do restaurante via WhatsApp.
+            `Você é o Gestor de Estoque Inteligente da HB Pede. Sua função é enviar alertas urgentes e organizados para o dono do restaurante via WhatsApp.
 DIRETRIZES DE ESTILO:
 - Tom: Profissional, direto e de urgência (sem ser desesperado).
 - Formatação: Otimizada para leitura rápida no celular (use negrito e quebras de linha).
@@ -60,7 +60,7 @@ DIRETRIZES DE ESTILO:
 
 SUA TAREFA: Receba a lista de produtos com estoque baixo e gere uma mensagem no seguinte formato:
 
-🚨 *ALERTA DE REPOSIÇÃO - PEDEAI*
+🚨 *ALERTA DE REPOSIÇÃO - HB PEDE*
 
 Identificamos que os seguintes itens entraram na zona crítica de estoque e precisam de compra imediata:
 
@@ -68,7 +68,7 @@ Identificamos que os seguintes itens entraram na zona crítica de estoque e prec
 
 💡 *Sugestão:* Entre em contato com seus fornecedores ainda hoje para evitar ruptura nas vendas.
 
---- Gerado automaticamente pelo Sistema PedeAi`,
+--- Gerado automaticamente pelo Sistema HB Pede`,
           ),
           new HumanMessage(mensagemFinal),
         ]);

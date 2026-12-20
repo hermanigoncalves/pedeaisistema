@@ -38,7 +38,7 @@ export const useImpressoras = (restaurantId: string | null) => {
           throw error;
         }
       } else {
-        const savedWidths = localStorage.getItem('pedeai_printer_widths');
+        const savedWidths = localStorage.getItem('hb-pede_printer_widths');
         const widthsMap = savedWidths ? JSON.parse(savedWidths) : {};
 
         const mappedPrinters: Printer[] = (data || []).map((row: any) => ({
@@ -101,13 +101,13 @@ export const useImpressoras = (restaurantId: string | null) => {
     try {
       // Salvar a largura da bobina localmente no localStorage
       if (updates.larguraBobina !== undefined) {
-        const savedWidths = localStorage.getItem('pedeai_printer_widths');
+        const savedWidths = localStorage.getItem('hb-pede_printer_widths');
         const widthsMap = savedWidths ? JSON.parse(savedWidths) : {};
         widthsMap[id] = updates.larguraBobina;
-        localStorage.setItem('pedeai_printer_widths', JSON.stringify(widthsMap));
+        localStorage.setItem('hb-pede_printer_widths', JSON.stringify(widthsMap));
       }
 
-      const savedWidths = localStorage.getItem('pedeai_printer_widths');
+      const savedWidths = localStorage.getItem('hb-pede_printer_widths');
       const widthsMap = savedWidths ? JSON.parse(savedWidths) : {};
       const targetWidth = updates.larguraBobina || widthsMap[id] || '80mm';
 

@@ -232,7 +232,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const getInitialPrinters = (): Printer[] => {
   try {
-    const saved = localStorage.getItem('pedeai_printers');
+    const saved = localStorage.getItem('hb-pede_printers');
     if (saved) {
       return JSON.parse(saved).map((p: any) => ({ ...p, isActive: p.isActive !== false }));
     }
@@ -246,10 +246,10 @@ const initialPrinters = getInitialPrinters();
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [restaurantId, setRestaurantId] = useState<string | null>(() => {
     // Check localStorage for existing session
-    return localStorage.getItem('pedeai_restaurant_id');
+    return localStorage.getItem('hb-pede_restaurant_id');
   });
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(() => {
-    return localStorage.getItem('pedeai_admin_auth') === 'true';
+    return localStorage.getItem('hb-pede_admin_auth') === 'true';
   });
   const [loadingData, setLoadingData] = useState(true);
 
@@ -292,14 +292,14 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const saveTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
 
   const [localAutoPrint, setLocalAutoPrintState] = useState<boolean>(() => {
-    const saved = localStorage.getItem('pedeai_local_autoprint');
+    const saved = localStorage.getItem('hb-pede_local_autoprint');
     // Se for nulo (não configurado no localStorage), o padrão será true
     return saved === null ? true : saved === 'true';
   });
 
   const setLocalAutoPrint = (value: boolean) => {
     setLocalAutoPrintState(value);
-    localStorage.setItem('pedeai_local_autoprint', value.toString());
+    localStorage.setItem('hb-pede_local_autoprint', value.toString());
   };
 
   // Use Supabase hooks
@@ -373,11 +373,11 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // Check for existing session on mount
   useEffect(() => {
-    const storedId = localStorage.getItem('pedeai_restaurant_id');
+    const storedId = localStorage.getItem('hb-pede_restaurant_id');
     if (storedId) {
       setRestaurantId(storedId);
     }
-    const adminAuth = localStorage.getItem('pedeai_admin_auth');
+    const adminAuth = localStorage.getItem('hb-pede_admin_auth');
     if (adminAuth === 'true') {
       setIsAdminAuthenticated(true);
     }
@@ -602,7 +602,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   // Carrega histórico de IDs já impressos do localStorage para evitar reimpressões ao atualizar
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('pedeai_printed_order_ids');
+      const saved = localStorage.getItem('hb-pede_printed_order_ids');
       if (saved) {
         const ids: number[] = JSON.parse(saved);
         ids.forEach(id => printedOrdersRef.current.add(id));
@@ -616,7 +616,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     printedOrdersRef.current.add(orderId);
     try {
       const ids = Array.from(printedOrdersRef.current).slice(-300); // mantém últimos 300 IDs
-      localStorage.setItem('pedeai_printed_order_ids', JSON.stringify(ids));
+      localStorage.setItem('hb-pede_printed_order_ids', JSON.stringify(ids));
     } catch {
       // Ignora falhas de escrita no localStorage
     }
@@ -988,7 +988,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         if (response.ok) {
           const data = await response.json();
           if (data.success && data.restauranteId) {
-            localStorage.setItem('pedeai_restaurant_id', data.restauranteId);
+            localStorage.setItem('hb-pede_restaurant_id', data.restauranteId);
             setRestaurantId(data.restauranteId);
             return { success: true };
           }
@@ -1015,7 +1015,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         return { success: false, error: 'Email ou senha inválidos' };
       }
 
-      localStorage.setItem('pedeai_restaurant_id', data.id);
+      localStorage.setItem('hb-pede_restaurant_id', data.id);
       setRestaurantId(data.id);
       return { success: true };
     } catch (err) {
@@ -1025,7 +1025,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem('pedeai_restaurant_id');
+    localStorage.removeItem('hb-pede_restaurant_id');
     setRestaurantId(null);
   }, []);
 
@@ -1044,7 +1044,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         if (response.ok) {
           const data = await response.json();
           if (data.success) {
-            localStorage.setItem('pedeai_admin_auth', 'true');
+            localStorage.setItem('hb-pede_admin_auth', 'true');
             setIsAdminAuthenticated(true);
             return { success: true };
           }
@@ -1071,7 +1071,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         return { success: false, error: 'Credenciais de administrador inválidas' };
       }
 
-      localStorage.setItem('pedeai_admin_auth', 'true');
+      localStorage.setItem('hb-pede_admin_auth', 'true');
       setIsAdminAuthenticated(true);
       return { success: true };
     } catch (err) {
@@ -1081,7 +1081,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   }, []);
 
   const adminLogout = useCallback(() => {
-    localStorage.removeItem('pedeai_admin_auth');
+    localStorage.removeItem('hb-pede_admin_auth');
     setIsAdminAuthenticated(false);
   }, []);
 
@@ -1093,7 +1093,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     // 1. Identificar as locais (bluetooth, browser) e salvar no localStorage
     const local = updatedPrinters.filter(p => p.connectionType === 'bluetooth' || p.connectionType === 'browser');
     try {
-      localStorage.setItem('pedeai_printers', JSON.stringify(local));
+      localStorage.setItem('hb-pede_printers', JSON.stringify(local));
     } catch (e) {
       console.error('Erro ao salvar impressoras locais no LocalStorage:', e);
     }

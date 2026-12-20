@@ -5,7 +5,7 @@ import { ParsedPedido } from '@/hooks/usePedidos';
  */
 export const generatePrintHTML = (
   pedido: ParsedPedido, 
-  restaurantName: string = 'PedeAí',
+  restaurantName: string = 'HB Pede',
   larguraBobina: '58mm' | '80mm' = '80mm'
 ) => {
   const dateStr = new Date(pedido.created_at).toLocaleString('pt-BR');
@@ -77,7 +77,7 @@ export const generatePrintHTML = (
       <div class="divider"></div>
       <div class="center" style="margin-top: 10px; font-size: 10px;">
         Obrigado pela preferência!<br>
-        Sistema PedeAí - Pedidos Online
+        Sistema HB Pede - Pedidos Online
       </div>
       
       <script>
@@ -96,7 +96,7 @@ export const generatePrintHTML = (
  */
 export const printOrder = (
   pedido: ParsedPedido, 
-  restaurantName: string = 'PedeAí',
+  restaurantName: string = 'HB Pede',
   larguraBobina: '58mm' | '80mm' = '80mm'
 ) => {
   const html = generatePrintHTML(pedido, restaurantName, larguraBobina);

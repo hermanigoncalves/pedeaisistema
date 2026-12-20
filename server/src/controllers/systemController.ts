@@ -65,17 +65,17 @@ SUPABASE_SERVICE_ROLE_KEY=${process.env.SUPABASE_SERVICE_ROLE_KEY || ''}
 `;
 
     const batContent = `@echo off
-title Agente de Impressao PedeAi -- Windows
+title Agente de Impressao HB Pede -- Windows
 cls
 echo ============================================================
-echo      AGENTE DE IMPRESSAO PEDEAI -- SALAO & DELIVERY
+echo      AGENTE DE IMPRESSAO HB PEDE -- SALAO & DELIVERY
 echo ============================================================
 echo.
 if not exist node_modules (
     echo [1/2] Instalando dependencias de impressao...
     call npm install --no-audit --no-fund
 )
-echo [2/2] Conectando impressora fisica ao PedeAi...
+echo [2/2] Conectando impressora fisica ao HB Pede...
 node index.js
 pause
 `;
@@ -87,9 +87,9 @@ pause
         '.env': envContent,
         'iniciar-impressora.bat': batContent,
         'package.json': JSON.stringify({
-          name: "pedeai-print-agent",
+          name: "hb-pede-print-agent",
           version: "1.0.0",
-          description: "Agente de impressão local para o PedeAí",
+          description: "Agente de impressão local para o HB Pede",
           main: "index.js",
           scripts: { start: "node index.js" },
           dependencies: {

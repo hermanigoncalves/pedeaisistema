@@ -5,7 +5,7 @@ const host = process.env.PRINTER_KITCHEN_HOST || '192.168.1.169';
 const port = parseInt(process.env.PRINTER_KITCHEN_PORT || '9100', 10);
 
 console.log('====================================================');
-console.log(' PedeAi - Testador de Conexao Direta com Impressora');
+console.log(' HB Pede - Testador de Conexao Direta com Impressora');
 console.log('====================================================');
 console.log(`IP de Destino: ${host}`);
 console.log(`Porta TCP:     ${port}`);
@@ -25,7 +25,7 @@ client.connect(port, host, () => {
   const init = esc + '@';
   const cut = gs + 'V' + '\x41' + '\x00';
   
-  const text = `${init}\n================================\n     PEDEAI - TESTE DE REDE\n================================\n\nSe voce esta lendo isto, a comunicacao\ndireta via rede funcionou 100%!\n\n\n\n${cut}`;
+  const text = `${init}\n================================\n     HB PEDE - TESTE DE REDE\n================================\n\nSe voce esta lendo isto, a comunicacao\ndireta via rede funcionou 100%!\n\n\n\n${cut}`;
   
   client.write(text, 'utf-8', () => {
     console.log('  [OK] Dados enviados com sucesso! Cortando papel...');

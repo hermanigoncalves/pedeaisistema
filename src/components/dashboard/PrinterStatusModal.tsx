@@ -99,9 +99,9 @@ export const PrinterStatusModal: React.FC<PrinterStatusModalProps> = ({
 
   const handleDownloadPrintAgent = () => {
     const batContent = `@echo off
-title PedeAi - Agente de Impressao Local
+title HB Pede - Agente de Impressao Local
 echo ========================================================
-echo   Iniciando Agente de Impressao PedeAi (Porta 3001)
+echo   Iniciando Agente de Impressao HB Pede (Porta 3001)
 echo ========================================================
 echo.
 cd /d "%~dp0print-agent"

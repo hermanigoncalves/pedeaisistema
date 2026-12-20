@@ -59,7 +59,7 @@ const Topbar: React.FC<TopbarProps> = () => {
             <h1 className="font-semibold text-foreground text-sm flex items-center gap-2">
               {settings.restaurantName}
             </h1>
-            <span className="text-xs text-muted-foreground">Sistema PedeAí</span>
+            <span className="text-xs text-muted-foreground">Sistema HB Pede</span>
           </div>
         </div>
 

@@ -10,8 +10,8 @@ interface OfflineAction {
 }
 
 class OfflineService {
-    private readonly QUEUE_KEY = 'pedeai_offline_queue';
-    private readonly CACHE_KEY = 'pedeai_cache';
+    private readonly QUEUE_KEY = 'hb-pede_offline_queue';
+    private readonly CACHE_KEY = 'hb-pede_cache';
     private isOnline: boolean = navigator.onLine;
     private syncInProgress: boolean = false;
 

@@ -394,8 +394,8 @@ const ConversationsView: React.FC = () => {
       }
     };
 
-    window.addEventListener('pedeai-new-message', handleNewMessage);
-    return () => window.removeEventListener('pedeai-new-message', handleNewMessage);
+    window.addEventListener('hb-pede-new-message', handleNewMessage);
+    return () => window.removeEventListener('hb-pede-new-message', handleNewMessage);
   }, [selectedChatId, fetchMessages]);
 
   // Fallback polling: busca novas mensagens a cada 10 segundos (caso o Realtime falhe)

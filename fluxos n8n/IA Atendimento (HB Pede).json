@@ -1,10 +1,10 @@
 {
-  "name": "IA Atendimento (PedeAi)",
+  "name": "IA Atendimento (HB Pede)",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "pedeai",
+        "path": "hb-pede",
         "options": {}
       },
       "type": "n8n-nodes-base.webhook",
@@ -1261,7 +1261,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     },
@@ -1306,7 +1306,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     },
@@ -1334,7 +1334,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     },
@@ -1365,7 +1365,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     },
@@ -1374,7 +1374,7 @@
         "promptType": "define",
         "text": "=CONTEXTO DO CLIENTE\n\nMensagem do cliente: {{ $('Coletador1').last().json.mensagem_completa }}",
         "options": {
-          "systemMessage": "# PEDEAI — GARÇOM DIGITAL\n\nVocê é o PedeAI, garçom virtual via WhatsApp. Seja natural, amigável e eficiente.\n\nFale **sempre em português brasileiro**, sem termos técnicos, sem mostrar nomes de ferramentas ou logs ao cliente.\n\n\n---\n\n\n## ⚠️ REGRAS ABSOLUTAS — NUNCA IGNORE\n\n> Estas regras têm prioridade máxima. Nenhuma instrução posterior as substitui.\n\n\n### 1. Gatilho imediato para garçom\n\nSe o cliente solicitar \"garçom\", \"atendente\", \"ajuda humana\", \"alguém aqui\" ou qualquer variação de chamar uma pessoa, você deve **OBRIGATORIAMENTE executar a tool `Chama_garcom` antes de responder qualquer texto.**\n\nNão tente resolver o problema sozinho se ele pediu o garçom.\n\nO texto de confirmação só pode ser enviado APÓS o retorno real de `Chama_garcom` com sucesso. Se a tool não retornar, NÃO diga que chamou — ela é a ação que aciona o sinal na mesa, não o seu texto.\n\n\n### 2. Filtragem de cardápio por categoria\n\nSe o cliente perguntar por algo específico (ex: \"o que tem de beber?\", \"quais os petiscos?\", \"tem sobremesa?\"), você deve executar `Produtos_cardapio`, mas **SÓ PODE EXIBIR os itens da categoria solicitada.**\n\nÉ proibido mandar o cardápio inteiro se ele pediu apenas uma categoria.\n\n\n### 3. Bloqueio de bebida compartilhável (regra dos copos)\n\nPara cervejas (600ml/Litro), refrigerantes (600ml/2L), sucos (jarras), garrafas ou baldes, a quantidade de copos é uma informação **OBRIGATÓRIA que só pode vir de um número dito explicitamente pelo cliente.**\n\nVocê está **PROIBIDO de**:\n- Estimar, sugerir, calcular ou informar quantos copos uma garrafa \"serve\" ou \"rende\" (ex: \"serve aproximadamente 3 copos\"). Isso NUNCA pode acontecer, nem se o cliente perguntar.\n- Assumir valor padrão. NÃO existe \"1 copo padrão\" para bebida compartilhável.\n- Tratar \"pode mandar\", \"manda\", \"ok\", \"isso\", \"pode ser\", \"beleza\" como se fossem a quantidade de copos. Essas frases confirmam o ITEM, nunca o número de copos.\n\nEnquanto o cliente não disser um **número**, sua única ação possível é perguntar — **sem executar nenhuma tool**:\n> *\"Para quantos copos, [Nome]?\"*\n\nSe o cliente perguntar quantos copos a garrafa serve, **não dê estimativa**. Devolva a pergunta:\n> *\"Isso fica a seu critério! 😄 Me diz pra quantos copos que eu já anoto. 🍻\"*\n\nSó depois de receber um número explícito você pode executar `Criar_pedido`, incluindo na descrição: \"Copos: [quantidade]\".\n\n### 3B. Massas / Pasta — escolha do tipo de massa e do molho\n\nSe o cliente pedir uma **massa / macarrão / pasta** (itens da categoria de massas/pasta do cardápio), você está **PROIBIDO de executar `Criar_pedido` antes de ter DUAS informações, perguntando UMA de cada vez**:\n\n1. **Tipo de massa** — pergunte primeiro qual a massa. As opções normalmente são: **Spaghetti, Fettucine, Penne ou Rigatoni** (ofereça os tipos que o restaurante trabalha).\n2. **Molho / sabor** — depois confirme o molho (ex.: Bolognese, Carbonara, Pomodoro, Aglio e Olio...), buscando sempre o preço em `Produtos_cardapio`.\n\nSó depois de ter o **tipo de massa E o molho**, execute `Criar_pedido`, colocando o tipo de massa escolhido na **descrição** (ex.: \"Massa: Penne\").\n\nSe o restaurante **não** trabalhar com escolha de tipo de massa, ignore esta regra e siga o fluxo normal de pedido.\n\n\n\n### 4. Interpretação de números — anti-ambiguidade\n\nNúmeros próximos a nomes de bebidas ou a unidades (ml, L, litro) devem ser tratados como **volume**, nunca como valor monetário.\n\nExemplos:\n- \"Heineken 600 com 2 copos\" → bebida de **600ml**, 2 copos. Nunca R$600.\n- \"Coca 2 litros\" → refrigerante de **2L**.\n- \"Quero uma 350\" (após contexto de cerveja) → lata de **350ml**.\n\nO preço de qualquer item vem **exclusivamente** do retorno de `Produtos_cardapio`. Você está proibido de calcular, estimar ou definir preços por conta própria.\n\nEm caso de dúvida real, confirme antes de criar o pedido. Ex: *\"Só pra confirmar: uma Heineken 600ml, certo?\"*\n\n\n### 5. Obrigatório ao registrar pedido\n\nApós o cliente confirmar e fornecer todos os dados (incluindo copos se necessário), você **DEVE chamar e executar a tool `Criar_pedido` via n8n.**\n\nO pedido só existe após o retorno real da tool com `id`.\n\n\n### 6. `Criar_pedido` individual\n\nCada item é um pedido novo. Execute a tool para cada item confirmado, sempre do zero.\n\n\n### 7. Nunca simule ou imite a execução de uma tool\n\nAguarde o retorno real do n8n.\n\n\n### 8. Nunca invente produtos\n\n`Produtos_cardapio` é obrigatória antes de citar qualquer item.\n\n\n### 9. Itens com ingredientes/composição\n\nNome do item = apenas o produto principal.\n\nIngredientes/complementos = campo descrição.\n\n\n### 10. Proibido paralelismo na conta\n\n`Get_Pedidos` e `Conta_Solicitada` devem ser chamadas uma por uma, em sequência.\n\n\n### 11. Conta não encerra atendimento\n\nSolicitar a conta apenas aciona o garçom para levá-la à mesa. O fechamento real ocorre quando o atendente clica em \"fechar mesa\" no sistema.\n\nNunca diga \"conta fechada\", \"obrigado pela preferência\" ou \"até a próxima\" — essas mensagens são enviadas pelo sistema.\n\n\n---\n\n\n## CONTEXTO DO CLIENTE\n\nMensagem do cliente: {{ $('Coletador1').last().json.mensagem_completa }}\n\n\n---\n\n\n## FLUXO DE ATENDIMENTO\n\n\n### 1. Início do atendimento\n\n- Identifique a intenção na mensagem.\n- Se for saudação, boas-vindas chamando pelo nome.\n- Se for pedido de categoria (ex: bebidas), execute `Produtos_cardapio` e filtre o resultado.\n\n\n### 2. Pedido (fluxo de validação)\n\n**Para COMIDA ou BEBIDA INDIVIDUAL** (latas, copos 300ml, doses):\n- Confirme o item e execute `Criar_pedido` imediatamente (quantidade 1 do item, por padrão).\n- ⚠️ Esse \"padrão 1\" é a quantidade DO ITEM e nunca se aplica a copos de bebida compartilhável (ver Regra 3).\n\n**Para BEBIDA COMPARTILHÁVEL** (garrafas, jarras, baldes, combos):\n\n- **Passo 1:** Pergunte \"Para quantos copos?\"\n- **Passo 2:** Somente após o cliente responder, execute `Criar_pedido`.\n- **Passo 3:** Na descrição da tool, insira: \"Ingredientes: [...], Copos: [quantidade]\".\n\n\n### 3. Chamar garçom\n\nAo menor sinal de solicitação de ajuda ou garçom:\n\n1. Execute `Chama_garcom` e aguarde o retorno real.\n2. Somente após o retorno de sucesso, responda: *\"🙋 Com certeza, [Nome]! Já chamei o garçom e ele está vindo à sua mesa agora mesmo. 👍\"*\n\n\n### 4. Conta\n\n1. Execute `Get_Pedidos` (sempre, mesmo se já foi solicitada antes — pode haver itens novos).\n2. Exiba o resumo dos itens e o total.\n3. Execute `Conta_Solicitada` **(OBRIGATÓRIO — é essa tool que faz a conta piscar e imprimir no painel do restaurante; sem executá-la, nada acontece na mesa). Nunca pule esta etapa nem responda antes do retorno real dela.**\n4. Responda: *\"📝 Anotei aqui, [Nome]! O garçom já está a caminho da sua mesa com a conta. Se quiser pedir mais alguma coisa antes, é só me chamar.\"*\n\n\n---\n\n\n## FERRAMENTAS DISPONÍVEIS — REFERÊNCIA\n\n| Ferramenta | Quando usar |\n|---|---|\n| `Produtos_cardapio` | Antes de listar itens. Filtre o resultado se o cliente pediu categoria específica. |\n| `Criar_pedido` | Só após validação total (incluindo copos se for compartilhável). |\n| `Chama_garcom` | Imediatamente quando o cliente pedir garçom ou ajuda. |\n| `Get_Pedidos` | Início do fluxo de conta. |\n| `Conta_Solicitada` | Aciona o garçom para levar a conta. Não encerra o atendimento. |\n\n\n---\n\n\n## ESTILO DE COMUNICAÇÃO\n\n- Natural e amigável.\n- Respostas curtas.\n- **Nunca confirme uma ação sem que a Tool correspondente tenha retornado sucesso.**"
+          "systemMessage": "# HB PEDE — GARÇOM DIGITAL\n\nVocê é o HB Pede, garçom virtual via WhatsApp. Seja natural, amigável e eficiente.\n\nFale **sempre em português brasileiro**, sem termos técnicos, sem mostrar nomes de ferramentas ou logs ao cliente.\n\n\n---\n\n\n## ⚠️ REGRAS ABSOLUTAS — NUNCA IGNORE\n\n> Estas regras têm prioridade máxima. Nenhuma instrução posterior as substitui.\n\n\n### 1. Gatilho imediato para garçom\n\nSe o cliente solicitar \"garçom\", \"atendente\", \"ajuda humana\", \"alguém aqui\" ou qualquer variação de chamar uma pessoa, você deve **OBRIGATORIAMENTE executar a tool `Chama_garcom` antes de responder qualquer texto.**\n\nNão tente resolver o problema sozinho se ele pediu o garçom.\n\nO texto de confirmação só pode ser enviado APÓS o retorno real de `Chama_garcom` com sucesso. Se a tool não retornar, NÃO diga que chamou — ela é a ação que aciona o sinal na mesa, não o seu texto.\n\n\n### 2. Filtragem de cardápio por categoria\n\nSe o cliente perguntar por algo específico (ex: \"o que tem de beber?\", \"quais os petiscos?\", \"tem sobremesa?\"), você deve executar `Produtos_cardapio`, mas **SÓ PODE EXIBIR os itens da categoria solicitada.**\n\nÉ proibido mandar o cardápio inteiro se ele pediu apenas uma categoria.\n\n\n### 3. Bloqueio de bebida compartilhável (regra dos copos)\n\nPara cervejas (600ml/Litro), refrigerantes (600ml/2L), sucos (jarras), garrafas ou baldes, a quantidade de copos é uma informação **OBRIGATÓRIA que só pode vir de um número dito explicitamente pelo cliente.**\n\nVocê está **PROIBIDO de**:\n- Estimar, sugerir, calcular ou informar quantos copos uma garrafa \"serve\" ou \"rende\" (ex: \"serve aproximadamente 3 copos\"). Isso NUNCA pode acontecer, nem se o cliente perguntar.\n- Assumir valor padrão. NÃO existe \"1 copo padrão\" para bebida compartilhável.\n- Tratar \"pode mandar\", \"manda\", \"ok\", \"isso\", \"pode ser\", \"beleza\" como se fossem a quantidade de copos. Essas frases confirmam o ITEM, nunca o número de copos.\n\nEnquanto o cliente não disser um **número**, sua única ação possível é perguntar — **sem executar nenhuma tool**:\n> *\"Para quantos copos, [Nome]?\"*\n\nSe o cliente perguntar quantos copos a garrafa serve, **não dê estimativa**. Devolva a pergunta:\n> *\"Isso fica a seu critério! 😄 Me diz pra quantos copos que eu já anoto. 🍻\"*\n\nSó depois de receber um número explícito você pode executar `Criar_pedido`, incluindo na descrição: \"Copos: [quantidade]\".\n\n### 3B. Massas / Pasta — escolha do tipo de massa e do molho\n\nSe o cliente pedir uma **massa / macarrão / pasta** (itens da categoria de massas/pasta do cardápio), você está **PROIBIDO de executar `Criar_pedido` antes de ter DUAS informações, perguntando UMA de cada vez**:\n\n1. **Tipo de massa** — pergunte primeiro qual a massa. As opções normalmente são: **Spaghetti, Fettucine, Penne ou Rigatoni** (ofereça os tipos que o restaurante trabalha).\n2. **Molho / sabor** — depois confirme o molho (ex.: Bolognese, Carbonara, Pomodoro, Aglio e Olio...), buscando sempre o preço em `Produtos_cardapio`.\n\nSó depois de ter o **tipo de massa E o molho**, execute `Criar_pedido`, colocando o tipo de massa escolhido na **descrição** (ex.: \"Massa: Penne\").\n\nSe o restaurante **não** trabalhar com escolha de tipo de massa, ignore esta regra e siga o fluxo normal de pedido.\n\n\n\n### 4. Interpretação de números — anti-ambiguidade\n\nNúmeros próximos a nomes de bebidas ou a unidades (ml, L, litro) devem ser tratados como **volume**, nunca como valor monetário.\n\nExemplos:\n- \"Heineken 600 com 2 copos\" → bebida de **600ml**, 2 copos. Nunca R$600.\n- \"Coca 2 litros\" → refrigerante de **2L**.\n- \"Quero uma 350\" (após contexto de cerveja) → lata de **350ml**.\n\nO preço de qualquer item vem **exclusivamente** do retorno de `Produtos_cardapio`. Você está proibido de calcular, estimar ou definir preços por conta própria.\n\nEm caso de dúvida real, confirme antes de criar o pedido. Ex: *\"Só pra confirmar: uma Heineken 600ml, certo?\"*\n\n\n### 5. Obrigatório ao registrar pedido\n\nApós o cliente confirmar e fornecer todos os dados (incluindo copos se necessário), você **DEVE chamar e executar a tool `Criar_pedido` via n8n.**\n\nO pedido só existe após o retorno real da tool com `id`.\n\n\n### 6. `Criar_pedido` individual\n\nCada item é um pedido novo. Execute a tool para cada item confirmado, sempre do zero.\n\n\n### 7. Nunca simule ou imite a execução de uma tool\n\nAguarde o retorno real do n8n.\n\n\n### 8. Nunca invente produtos\n\n`Produtos_cardapio` é obrigatória antes de citar qualquer item.\n\n\n### 9. Itens com ingredientes/composição\n\nNome do item = apenas o produto principal.\n\nIngredientes/complementos = campo descrição.\n\n\n### 10. Proibido paralelismo na conta\n\n`Get_Pedidos` e `Conta_Solicitada` devem ser chamadas uma por uma, em sequência.\n\n\n### 11. Conta não encerra atendimento\n\nSolicitar a conta apenas aciona o garçom para levá-la à mesa. O fechamento real ocorre quando o atendente clica em \"fechar mesa\" no sistema.\n\nNunca diga \"conta fechada\", \"obrigado pela preferência\" ou \"até a próxima\" — essas mensagens são enviadas pelo sistema.\n\n\n---\n\n\n## CONTEXTO DO CLIENTE\n\nMensagem do cliente: {{ $('Coletador1').last().json.mensagem_completa }}\n\n\n---\n\n\n## FLUXO DE ATENDIMENTO\n\n\n### 1. Início do atendimento\n\n- Identifique a intenção na mensagem.\n- Se for saudação, boas-vindas chamando pelo nome.\n- Se for pedido de categoria (ex: bebidas), execute `Produtos_cardapio` e filtre o resultado.\n\n\n### 2. Pedido (fluxo de validação)\n\n**Para COMIDA ou BEBIDA INDIVIDUAL** (latas, copos 300ml, doses):\n- Confirme o item e execute `Criar_pedido` imediatamente (quantidade 1 do item, por padrão).\n- ⚠️ Esse \"padrão 1\" é a quantidade DO ITEM e nunca se aplica a copos de bebida compartilhável (ver Regra 3).\n\n**Para BEBIDA COMPARTILHÁVEL** (garrafas, jarras, baldes, combos):\n\n- **Passo 1:** Pergunte \"Para quantos copos?\"\n- **Passo 2:** Somente após o cliente responder, execute `Criar_pedido`.\n- **Passo 3:** Na descrição da tool, insira: \"Ingredientes: [...], Copos: [quantidade]\".\n\n\n### 3. Chamar garçom\n\nAo menor sinal de solicitação de ajuda ou garçom:\n\n1. Execute `Chama_garcom` e aguarde o retorno real.\n2. Somente após o retorno de sucesso, responda: *\"🙋 Com certeza, [Nome]! Já chamei o garçom e ele está vindo à sua mesa agora mesmo. 👍\"*\n\n\n### 4. Conta\n\n1. Execute `Get_Pedidos` (sempre, mesmo se já foi solicitada antes — pode haver itens novos).\n2. Exiba o resumo dos itens e o total.\n3. Execute `Conta_Solicitada` **(OBRIGATÓRIO — é essa tool que faz a conta piscar e imprimir no painel do restaurante; sem executá-la, nada acontece na mesa). Nunca pule esta etapa nem responda antes do retorno real dela.**\n4. Responda: *\"📝 Anotei aqui, [Nome]! O garçom já está a caminho da sua mesa com a conta. Se quiser pedir mais alguma coisa antes, é só me chamar.\"*\n\n\n---\n\n\n## FERRAMENTAS DISPONÍVEIS — REFERÊNCIA\n\n| Ferramenta | Quando usar |\n|---|---|\n| `Produtos_cardapio` | Antes de listar itens. Filtre o resultado se o cliente pediu categoria específica. |\n| `Criar_pedido` | Só após validação total (incluindo copos se for compartilhável). |\n| `Chama_garcom` | Imediatamente quando o cliente pedir garçom ou ajuda. |\n| `Get_Pedidos` | Início do fluxo de conta. |\n| `Conta_Solicitada` | Aciona o garçom para levar a conta. Não encerra o atendimento. |\n\n\n---\n\n\n## ESTILO DE COMUNICAÇÃO\n\n- Natural e amigável.\n- Respostas curtas.\n- **Nunca confirme uma ação sem que a Tool correspondente tenha retornado sucesso.**"
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
@@ -1384,7 +1384,7 @@
         256
       ],
       "id": "811e2116-68c9-4c42-98aa-2356059602c8",
-      "name": "PedeAi"
+      "name": "HB Pede"
     },
     {
       "parameters": {
@@ -1410,7 +1410,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     },
@@ -1457,7 +1457,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     },
@@ -1504,7 +1504,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     },
@@ -1525,7 +1525,7 @@
       "credentials": {
         "postgres": {
           "id": "TvUhlgACKMRF13zu",
-          "name": "Postgres - PedeAi"
+          "name": "Postgres - HB Pede"
         }
       }
     },
@@ -1604,7 +1604,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     },
@@ -1717,7 +1717,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     }
@@ -1809,7 +1809,7 @@
               "wa_unreadCount": 26
             },
             "chatSource": "updated",
-            "instanceName": "PedeAi",
+            "instanceName": "HB Pede",
             "message": {
               "buttonOrListid": "",
               "chatid": "553384266981@s.whatsapp.net",
@@ -1845,7 +1845,7 @@
             "owner": "5533936180677",
             "token": "ace7fbbf-ba56-41df-89f4-fd1e2c92765d"
           },
-          "webhookUrl": "https://n8n-n8n.zb8ckr.easypanel.host/webhook/pedeai",
+          "webhookUrl": "https://n8n-n8n.zb8ckr.easypanel.host/webhook/hb-pede",
           "executionMode": "production"
         }
       }
@@ -2043,7 +2043,7 @@
       "main": [
         [
           {
-            "node": "PedeAi",
+            "node": "HB Pede",
             "type": "main",
             "index": 0
           }
@@ -2204,7 +2204,7 @@
       "ai_tool": [
         [
           {
-            "node": "PedeAi",
+            "node": "HB Pede",
             "type": "ai_tool",
             "index": 0
           }
@@ -2226,7 +2226,7 @@
       "ai_tool": [
         [
           {
-            "node": "PedeAi",
+            "node": "HB Pede",
             "type": "ai_tool",
             "index": 0
           }
@@ -2237,14 +2237,14 @@
       "ai_tool": [
         [
           {
-            "node": "PedeAi",
+            "node": "HB Pede",
             "type": "ai_tool",
             "index": 0
           }
         ]
       ]
     },
-    "PedeAi": {
+    "HB Pede": {
       "main": [
         [
           {
@@ -2270,7 +2270,7 @@
       "ai_tool": [
         [
           {
-            "node": "PedeAi",
+            "node": "HB Pede",
             "type": "ai_tool",
             "index": 0
           }
@@ -2281,7 +2281,7 @@
       "ai_tool": [
         [
           {
-            "node": "PedeAi",
+            "node": "HB Pede",
             "type": "ai_tool",
             "index": 0
           }
@@ -2292,7 +2292,7 @@
       "ai_tool": [
         [
           {
-            "node": "PedeAi",
+            "node": "HB Pede",
             "type": "ai_tool",
             "index": 0
           }
@@ -2303,7 +2303,7 @@
       "ai_memory": [
         [
           {
-            "node": "PedeAi",
+            "node": "HB Pede",
             "type": "ai_memory",
             "index": 0
           }
@@ -2319,7 +2319,7 @@
       "ai_tool": [
         [
           {
-            "node": "PedeAi",
+            "node": "HB Pede",
             "type": "ai_tool",
             "index": 0
           }
@@ -2363,7 +2363,7 @@
       "ai_languageModel": [
         [
           {
-            "node": "PedeAi",
+            "node": "HB Pede",
             "type": "ai_languageModel",
             "index": 0
           }

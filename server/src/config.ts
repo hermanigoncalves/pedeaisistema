@@ -13,7 +13,7 @@ const schema = z.object({
   OPENAI_API_KEY: z.string().min(10),
   REDIS_URL: z.string().default('redis://localhost:6379'),
   RESTAURANTE_ID: z.string().uuid().optional(),
-  AGENT_ROLE: z.enum(['pedeai', 'delivery']).default('pedeai'),
+  AGENT_ROLE: z.enum(['hb-pede', 'delivery']).default('hb-pede'),
   // Segurança
   CORS_ORIGIN: z.string().default('*'),
   WEBHOOK_SECRET: z.string().optional(),

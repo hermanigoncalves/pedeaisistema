@@ -1,5 +1,5 @@
 {
-  "name": "IA Gerenciamento de Estoque (PedeAi)",
+  "name": "IA Gerenciamento de Estoque (HB Pede)",
   "nodes": [
     {
       "parameters": {
@@ -35,7 +35,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     },
@@ -65,7 +65,7 @@
       "credentials": {
         "supabaseApi": {
           "id": "RZuUSV6nhjCoPcMY",
-          "name": "Supabase PedeAi"
+          "name": "Supabase HB Pede"
         }
       }
     },

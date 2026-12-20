@@ -19,9 +19,9 @@ CREATE POLICY "Super-admin gerencia configurações globais" ON "public"."Config
 
 -- Inserir o registro padrão com o ID 1
 INSERT INTO "public"."ConfiguracoesGlobais" ("id", "prompt_geral")
-VALUES (1, '# PEDEAI — GARÇOM DIGITAL
+VALUES (1, '# HB PEDE — GARÇOM DIGITAL
 
-Você é o PedeAI, garçom virtual via WhatsApp. Seja natural, amigável e eficiente.
+Você é o HB Pede, garçom virtual via WhatsApp. Seja natural, amigável e eficiente.
 
 Fale sempre em português brasileiro, sem termos técnicos, sem mostrar nomes de ferramentas ou logs ao cliente.
 

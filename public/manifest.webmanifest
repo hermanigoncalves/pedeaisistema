@@ -1,0 +1,17 @@
+{
+  "name": "HB Pede",
+  "short_name": "HB Pede",
+  "description": "HB Pede — delivery pelo WhatsApp, produto da H&B Tecnologia",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a0f1a",
+  "icons": [
+    {
+      "src": "/hb-pede-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
-  "name": "pedeai-backend",
+  "name": "hb-pede-backend",
   "version": "1.0.0",
-  "description": "Backend PedeAi - Garçom Digital via WhatsApp",
+  "description": "Backend HB Pede - Garçom Digital via WhatsApp",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",

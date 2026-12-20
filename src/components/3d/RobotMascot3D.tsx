@@ -10,7 +10,7 @@ interface RobotMascot3DProps {
 }
 
 export const RobotMascot3D: React.FC<RobotMascot3DProps> = ({
-  modelUrl = '/models/PedeAI_garcom_robo.glb',
+  modelUrl = '/models/HB Pede_garcom_robo.glb',
   className = '',
   showBadge = true,
 }) => {
@@ -191,18 +191,18 @@ export const RobotMascot3D: React.FC<RobotMascot3DProps> = ({
       {error && (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 text-xs p-3 text-center">
           <Sparkles className="w-8 h-8 text-emerald-600 mb-2" />
-          <span>Robô PedeAí Delivery</span>
+          <span>Robô HB Pede Delivery</span>
         </div>
       )}
 
-      {/* Placa / Letreiro Estilizado "PedeAí DELIVERY" */}
+      {/* Placa / Letreiro Estilizado "HB Pede DELIVERY" */}
       {showBadge && (
         <div className="absolute bottom-2 z-10 flex flex-col items-center pointer-events-none animate-fade-in">
           <div className="bg-gradient-to-r from-emerald-900/90 via-emerald-800/95 to-emerald-900/90 backdrop-blur-md border border-emerald-400/50 px-4 py-1.5 rounded-full shadow-lg flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-emerald-300 animate-pulse" />
             <div className="flex items-baseline gap-1.5">
               <span className="font-black text-sm tracking-tight text-white">
-                PedeAí
+                HB Pede
               </span>
               <span className="font-black text-[11px] tracking-widest text-emerald-300 uppercase bg-emerald-700/60 px-2 py-0.5 rounded-md border border-emerald-400/40 shadow-xs">
                 DELIVERY

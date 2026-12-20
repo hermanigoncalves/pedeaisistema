@@ -37,7 +37,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
     setError('');
 
     try {
-      const restaurantId = localStorage.getItem('pedeai_restaurant_id');
+      const restaurantId = localStorage.getItem('hb-pede_restaurant_id');
       
       if (!restaurantId) {
         setError('Sessão expirada. Faça login novamente.');

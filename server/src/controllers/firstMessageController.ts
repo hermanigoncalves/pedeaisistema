@@ -8,7 +8,7 @@ import { normalizePhone } from '../services/phoneNormalizer';
 
 /**
  * Controller: Primeira Mensagem (Saudação de Check-in)
- * Equivale ao workflow "IA Primeira Mensagem (PedeAi)"
+ * Equivale ao workflow "IA Primeira Mensagem (HB Pede)"
  * 
  * Chamado pelo frontend quando o cliente faz check-in na mesa.
  */
@@ -53,7 +53,7 @@ export function registerFirstMessageRoutes(app: FastifyInstance) {
       let mensagem: string;
 
       if (isPolis) {
-        mensagem = `Olá, ${payload.nome}! 👋 Seja muito bem-vindo à Polis Pub — Experiência PedeAI! 🤖💚\n\nVocê está experimentando uma nova forma de fazer pedidos, em uma parceria oficial com a ABRASEL.\n\nAqui você não precisa procurar botões ou seguir opções prontas: é só falar comigo normalmente, por texto ou áudio. 😊\n\nPor exemplo, você pode dizer:\n"Quero duas porções de coxinha e um chopp, por favor."\n\nEu vou entender seu pedido, tirar suas dúvidas e ajudar você durante toda a experiência. 🍽️\n\nE quando estiver satisfeito e quiser encerrar, é só pedir "quero a conta" que vamos dar sequência ao fechamento da sua mesa.\n\nPode começar! O que você gostaria de pedir? 🚀`;
+        mensagem = `Olá, ${payload.nome}! 👋 Seja muito bem-vindo à Polis Pub — Experiência HB Pede! 🤖💚\n\nVocê está experimentando uma nova forma de fazer pedidos, em uma parceria oficial com a ABRASEL.\n\nAqui você não precisa procurar botões ou seguir opções prontas: é só falar comigo normalmente, por texto ou áudio. 😊\n\nPor exemplo, você pode dizer:\n"Quero duas porções de coxinha e um chopp, por favor."\n\nEu vou entender seu pedido, tirar suas dúvidas e ajudar você durante toda a experiência. 🍽️\n\nE quando estiver satisfeito e quiser encerrar, é só pedir "quero a conta" que vamos dar sequência ao fechamento da sua mesa.\n\nPode começar! O que você gostaria de pedir? 🚀`;
       } else if (payload.isFirstVisit) {
         mensagem = `Olá, ${payload.nome}! 👋 Seja muito bem-vindo(a) ao ${payload.restauranteNome}.\n\nFicamos muito felizes em ter você aqui conosco pela primeira vez! Já abrimos o seu atendimento na Mesa ${payload.mesaId}. 📲\n\nComo posso te ajudar hoje? Se quiser dar uma olhada no nosso cardápio ou fazer um pedido, é só me falar! 🍔🍻`;
       } else {
@@ -69,7 +69,7 @@ export function registerFirstMessageRoutes(app: FastifyInstance) {
         await supabase.saveMensagem({
           restaurante_id: payload.restauranteId,
           telefone: phone,
-          nome_contato: 'PedeAI',
+          nome_contato: 'HB Pede',
           conteudo: mensagem,
           tipo: 'text',
           direcao: 'enviada',

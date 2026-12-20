@@ -53,7 +53,7 @@ const AdminLoginForm: React.FC = () => {
                     <div className="flex items-center justify-center gap-2 mb-2">
                         <ShieldCheck className="w-6 h-6 text-primary" />
                         <h1 className="text-2xl font-bold text-center text-foreground">
-                            Painel Admin PedeAI
+                            Painel Admin HB Pede
                         </h1>
                     </div>
                     <p className="text-muted-foreground text-center mb-8">

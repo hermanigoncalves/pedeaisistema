@@ -139,7 +139,7 @@ O sistema possui um agente especializado no fluxo de Delivery, podendo operar ta
                               │
                               ▼
             ┌────────────────────────────────────┐
-            │ PedeAi Agent (Role: delivery)      │
+            │ HB Pede Agent (Role: delivery)      │
             │ - Prompt de Delivery Dedicado      │
             │ - Validação de Endereço/Cardápio   │
             └─────────────────┬──────────────────┘

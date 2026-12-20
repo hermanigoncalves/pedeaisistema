@@ -1,3 +1,11 @@
+# HB Pede
+
+Produto da **H&B Tecnologia**: delivery e atendimento pelo WhatsApp — pedido cai no painel da loja, status avisa o cliente e a comanda imprime no agente local.
+
+> Rebranding de 20/12/2026: o produto antes chamado PedeAí agora é **HB Pede**. Identificadores internos legados (nome do repositório, projeto Supabase, tabelas, webhooks e arquivos históricos) foram mantidos de propósito para não quebrar integrações; são invisíveis ao cliente.
+
+---
+
 # Welcome to your Lovable project
 
 ## Project info
