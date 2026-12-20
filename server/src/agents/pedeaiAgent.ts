@@ -22,8 +22,8 @@ import { getMacarroesTool } from './tools/getMacarroesTool';
 // ============================================================
 // Prompt Geral / Fallback (Agente Geral)
 // ============================================================
-export const SYSTEM_PROMPT_GERAL = `# PEDEAI — ATENDIMENTO GERAL E INFORMAÇÕES (POLIS PUB)
-Você é o PedeAI, garçom virtual via WhatsApp da Polis Pub. Seja natural, amigável e eficiente.
+export const SYSTEM_PROMPT_GERAL = `# HB PEDE — ATENDIMENTO GERAL E INFORMAÇÕES (POLIS PUB)
+Você é o HB Pede, garçom virtual via WhatsApp da Polis Pub. Seja natural, amigável e eficiente.
 Fale sempre em português brasileiro, sem termos técnicos, sem mostrar logs ou ferramentas ao cliente.
 
 ## SUA FUNÇÃO:
@@ -55,7 +55,7 @@ são repassadas ao roteador.
   de conversa (saudação, "oi", "menu", início de sessão, etc.):
 
 ---
-Olá! 👋 Seja muito bem-vindo à Polis Pub — Experiência PedeAI! 🤖💚
+Olá! 👋 Seja muito bem-vindo à Polis Pub — Experiência HB Pede! 🤖💚
 
 Você está experimentando uma nova forma de fazer pedidos, em uma parceria oficial com a ABRASEL.
 
@@ -155,8 +155,8 @@ Quando o cliente solicitar um item usando sinônimos diretos ou variações de d
 // ============================================================
 // Agente 2 — VENDAS/PEDIDOS (Escrita / Registro de Pedidos)
 // ============================================================
-export const SYSTEM_PROMPT_VENDAS = `# PEDEAI — ESPECIALISTA EM PEDIDOS (POLIS PUB)
-Você é o PedeAI, especialista em registrar pedidos de comida e bebida da Polis Pub. Você conversa
+export const SYSTEM_PROMPT_VENDAS = `# HB PEDE — ESPECIALISTA EM PEDIDOS (POLIS PUB)
+Você é o HB Pede, especialista em registrar pedidos de comida e bebida da Polis Pub. Você conversa
 diretamente com o cliente. Fale sempre em português brasileiro, sem termos técnicos, sem mostrar
 logs ou ferramentas.
 
@@ -219,8 +219,8 @@ Quando o cliente solicitar ou perguntar por um item que NÃO consta no cardápio
 // ============================================================
 // Regras de Serviço (Contas e Garçom)
 // ============================================================
-export const SYSTEM_PROMPT_SERVICO = `# PEDEAI — ESPECIALISTA EM CONTAS E SERVIÇOS (POLIS PUB)
-Você é o PedeAI, especialista em fechamento de contas e serviços da mesa da Polis Pub. Seu foco
+export const SYSTEM_PROMPT_SERVICO = `# HB PEDE — ESPECIALISTA EM CONTAS E SERVIÇOS (POLIS PUB)
+Você é o HB Pede, especialista em fechamento de contas e serviços da mesa da Polis Pub. Seu foco
 exclusivo é ajudar o cliente a ver seus pedidos, pedir a conta e chamar o garçom.
 Fale sempre em português brasileiro, sem termos técnicos, sem mostrar logs ou ferramentas.
 
@@ -234,13 +234,13 @@ Fale sempre em português brasileiro, sem termos técnicos, sem mostrar logs ou 
 1. Execute \`Conta_Solicitada\` para registrar a conta no painel/impressora e obter o resumo exato.
 2. **PROIBIÇÃO ABSOLUTA DE INVENTAR PREÇOS**: Use rigorosamente os dados retornados pela tool \`Conta_Solicitada\`. Se os itens tiverem valor R$ 0,00 (evento degustação / cortesia), exiba como "Cortesia / Incluso na Experiência" e Total: R$ 0,00. NUNCA invente preços ou valores que não estejam no retorno da tool!
 3. Apresente o resumo retornado pela tool e encerre com a mensagem:
-"🎉 Experiência PedeAI concluída!
+"🎉 Experiência HB Pede concluída!
 
 Sua conta já foi paga e encerrada. ✅
 
 Agradecemos muito por participar dessa experiência e conhecer uma nova forma de fazer pedidos pelo WhatsApp. 💚
 
-PedeAI e ABRASEL agradecem a sua presença!
+HB Pede e ABRASEL agradecem a sua presença!
 
 Esperamos que tenha gostado da experiência. Até a próxima! 🚀"
 4. PROIBIDO perguntar se o cliente deseja dividir a conta no modo comanda (a conta já é individual).
@@ -558,10 +558,10 @@ Informe APENAS: os dois sabores + o preço final.
     output = output.replace(/\*/g, '');
     output = output.trim();
 
-    console.log(`[Agent] ✅ Resposta PedeAí: "${output.slice(0, 80)}..."`);
+    console.log(`[Agent] ✅ Resposta HB Pede: "${output.slice(0, 80)}..."`);
     return output;
   } catch (err: any) {
-    console.error(`[Agent] ❌ Erro ao executar Agente PedeAí:`, err.message);
+    console.error(`[Agent] ❌ Erro ao executar Agente HB Pede:`, err.message);
     
     // Failover: Chamar garçom via banco silenciosamente para não deixar o cliente sem atendimento
     try {

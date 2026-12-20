@@ -46,7 +46,7 @@ const LoginForm: React.FC = () => {
           </div>
           
           <h1 className="text-2xl font-bold text-center text-foreground mb-2">
-            Entrar no PedeAI
+            Entrar no HB Pede
           </h1>
           <p className="text-muted-foreground text-center mb-8">
             Acesse o painel do seu restaurante

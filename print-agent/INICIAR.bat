@@ -1,9 +1,9 @@
 @echo off
-title PedeAi - Agente de Impressao
+title HB Pede - Agente de Impressao
 color 0A
 echo.
 echo  ====================================================
-echo   PedeAi - Agente Local de Impressao
+echo   HB Pede - Agente Local de Impressao
 echo  ====================================================
 echo.
 

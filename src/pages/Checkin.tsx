@@ -382,7 +382,7 @@ const Checkin: React.FC = () => {
                     </form>
 
                     <p className="text-slate-600 text-[10px] text-center mt-4 uppercase tracking-wider font-semibold">
-                        Powered by PedeAi
+                        Powered by HB Pede
                     </p>
                 </div>
             </div>

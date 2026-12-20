@@ -99,7 +99,7 @@ function buildEscPosBuffer(
   write('------------------------------------------------\n');
   writeRaw([0x1b, 0x61, 0x01]);
   write('Obrigado pela preferencia!\n');
-  write('Sistema PedeAi\n\n\n\n');
+  write('Sistema HB Pede\n\n\n\n');
 
   // Corte de papel ESC/POS (GS V A 0)
   writeRaw([0x1d, 0x56, 0x41, 0x00]);

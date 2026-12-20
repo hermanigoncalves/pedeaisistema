@@ -26,7 +26,7 @@ CREATE POLICY "Edição pública de configurações globais" ON public."Configur
 INSERT INTO public."ConfiguracoesGlobais" (id, prompt_geral, prompt_vendas, prompt_servico)
 VALUES (
     1,
-    '# PEDEAI — GARÇOM DIGITAL\nVocê é o Garçom Digital do restaurante. Seja cordial, ágil e prestativo.',
+    '# HB PEDE — GARÇOM DIGITAL\nVocê é o Garçom Digital do restaurante. Seja cordial, ágil e prestativo.',
     '# ESPECIALISTA EM VENDAS\nApresente os itens do cardápio com clareza e destaque os diferenciais da casa.',
     '# ESPECIALISTA EM SERVIÇOS\nAjude o cliente com o status dos pedidos e no fechamento da conta.'
 )

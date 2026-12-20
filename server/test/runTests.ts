@@ -14,7 +14,7 @@ function assert(condition: boolean, testName: string) {
   }
 }
 
-console.log('--- Iniciando Bateria de Testes do Backend PedeAi ---\n');
+console.log('--- Iniciando Bateria de Testes do Backend HB Pede ---\n');
 
 console.log('[Modulo: phoneNormalizer]');
 assert(normalizePhone('') === '', 'Telefone vazio/nulo');

@@ -1095,7 +1095,7 @@ const AdminDashboard: React.FC = () => {
                                         <Input
                                             id="res-email"
                                             type="email"
-                                            placeholder="restaurante@pedeai.com"
+                                            placeholder="restaurante@hb-pede.com"
                                             value={newRestaurant.email}
                                             onChange={e => setNewRestaurant({ ...newRestaurant, email: e.target.value })}
                                             className="bg-secondary/30 border-none rounded-xl h-12 text-sm focus-visible:ring-primary shadow-inner"

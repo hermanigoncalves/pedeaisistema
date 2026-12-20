@@ -77,7 +77,7 @@ DELIVERY_SECRET_KEY=chave_secreta_webhook_kanban
 ## 4. Estrutura de Arquivos do Repositório (`tree`)
 
 ```text
-pedeai-delivery-backend/
+hb-pede-delivery-backend/
 ├── .env
 ├── .gitignore
 ├── README.md
@@ -191,7 +191,7 @@ const app = Fastify({ logger: true });
 app.register(cors);
 
 // Healthcheck
-app.get('/health', async () => ({ status: 'ok', service: 'pedeai-delivery-backend-waha' }));
+app.get('/health', async () => ({ status: 'ok', service: 'hb-pede-delivery-backend-waha' }));
 
 // 1. Webhook Recebido do WAHA (Mensagens de Clientes)
 app.post('/webhook/delivery', async (request, reply) => {

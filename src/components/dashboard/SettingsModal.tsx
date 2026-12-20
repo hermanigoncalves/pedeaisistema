@@ -269,9 +269,9 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
 
   const handleDownloadPrintAgent = () => {
     const batContent = `@echo off
-title PedeAi - Agente de Impressao Local
+title HB Pede - Agente de Impressao Local
 echo ========================================================
-echo   Iniciando Agente de Impressao PedeAi (Porta 3001)
+echo   Iniciando Agente de Impressao HB Pede (Porta 3001)
 echo ========================================================
 echo.
 cd /d "%~dp0print-agent"
@@ -2898,11 +2898,11 @@ pause
                         </div>
                         <h4 className="font-bold text-base text-foreground">Agente de Impressão Local (Windows)</h4>
                         <p className="text-xs text-muted-foreground leading-relaxed">
-                          Aplicativo oficial do PedeAí para Windows. Permite a impressão automática de novos pedidos e fechamentos de conta diretamente em impressoras USB ou seriais sem diálogos do sistema.
+                          Aplicativo oficial do HB Pede para Windows. Permite a impressão automática de novos pedidos e fechamentos de conta diretamente em impressoras USB ou seriais sem diálogos do sistema.
                         </p>
                       </div>
                       <div className="mt-5">
-                        <a href="/pedeai-printer.exe" download="pedeai-printer.exe">
+                        <a href="/hb-pede-printer.exe" download="hb-pede-printer.exe">
                           <Button className="w-full gap-2 rounded-lg">
                             <Download className="w-4 h-4" />
                             Baixar Executável (.exe)
@@ -2940,7 +2940,7 @@ pause
                     </h4>
                     <div className="text-xs text-muted-foreground space-y-3 leading-relaxed">
                       <p>
-                        <strong>1. Execução do Agente:</strong> Faça o download do arquivo <code>pedeai-printer.exe</code> no computador que está conectado fisicamente às impressoras do estabelecimento.
+                        <strong>1. Execução do Agente:</strong> Faça o download do arquivo <code>hb-pede-printer.exe</code> no computador que está conectado fisicamente às impressoras do estabelecimento.
                       </p>
                       <p>
                         <strong>2. Configuração das Variáveis:</strong> Crie um arquivo chamado <code>.env</code> na mesma pasta do executável utilizando os parâmetros do arquivo de exemplo de configuração acima. Preencha com a URL do Supabase, a chave de acesso do seu restaurante e as portas das impressoras.

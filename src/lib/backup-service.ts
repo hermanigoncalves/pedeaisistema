@@ -18,7 +18,7 @@ export interface BackupData {
 }
 
 class BackupService {
-    private readonly BACKUP_KEY = 'pedeai_backups';
+    private readonly BACKUP_KEY = 'hb-pede_backups';
     private readonly MAX_BACKUPS = 10;
 
     /**

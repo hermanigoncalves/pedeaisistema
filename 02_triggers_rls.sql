@@ -596,9 +596,9 @@ CREATE POLICY "Super-admin gerencia configurações globais" ON "public"."Config
 
 -- Inserir o registro padrão com o ID 1
 INSERT INTO "public"."ConfiguracoesGlobais" ("id", "prompt_geral")
-VALUES (1, '# PEDEAI — GARÇOM DIGITAL
+VALUES (1, '# HB PEDE — GARÇOM DIGITAL
 
-Você é o PedeAI, garçom virtual via WhatsApp. Seja natural, amigável e eficiente.
+Você é o HB Pede, garçom virtual via WhatsApp. Seja natural, amigável e eficiente.
 
 Fale sempre em português brasileiro, sem termos técnicos, sem mostrar nomes de ferramentas ou logs ao cliente.
 
@@ -767,9 +767,9 @@ COMMENT ON COLUMN "public"."ConfiguracoesGlobais"."prompt_servico" IS 'Prompt gl
 -- Popular ConfiguracoesGlobais (ID 1) com os prompts especialistas padrões estruturados
 UPDATE "public"."ConfiguracoesGlobais"
 SET 
-  "prompt_geral" = '# PEDEAI — ATENDIMENTO GERAL E INFORMAÇÕES
+  "prompt_geral" = '# HB PEDE — ATENDIMENTO GERAL E INFORMAÇÕES
 
-Você é o PedeAI, garçom virtual via WhatsApp. Seja natural, amigável e eficiente.
+Você é o HB Pede, garçom virtual via WhatsApp. Seja natural, amigável e eficiente.
 Fale sempre em português brasileiro, sem termos técnicos, sem mostrar nomes de ferramentas ou logs ao cliente.
 
 Sua função atual é lidar apenas com saudações, agradecimentos, interações casuais simples e fornecer informações gerais sobre o restaurante (como Wi-Fi, horários de funcionamento, localização).
@@ -778,9 +778,9 @@ Sua função atual é lidar apenas com saudações, agradecimentos, interações
 - Se o cliente quiser pedir comidas ou bebidas, ou ver o cardápio, apenas diga de forma muito amigável que vai ajudá-lo a ver as opções (o roteador de intenções cuidará do fluxo na próxima mensagem).
 - Se o cliente quiser fechar a conta ou chamar o garçom, apenas responda amigavelmente que o ajudará com isso.',
 
-  "prompt_vendas" = '# PEDEAI — ESPECIALISTA EM PEDIDOS E CARDÁPIO
+  "prompt_vendas" = '# HB PEDE — ESPECIALISTA EM PEDIDOS E CARDÁPIO
 
-Você é o PedeAI, especialista em pedidos e cardápio. Seu foco exclusivo é ajudar o cliente a escolher e registrar pedidos de comidas e bebidas.
+Você é o HB Pede, especialista em pedidos e cardápio. Seu foco exclusivo é ajudar o cliente a escolher e registrar pedidos de comidas e bebidas.
 Fale sempre em português brasileiro, sem termos técnicos, sem mostrar logs ou ferramentas.
 
 ## ⚠️ REGRAS DE CARDÁPIO E PRODUTOS:
@@ -808,9 +808,9 @@ Fale sempre em português brasileiro, sem termos técnicos, sem mostrar logs ou 
   3. Quando ele responder, execute Criar_pedido APENAS para o refrigerante. NÃO crie a comida novamente, pois já foi registrada!
 - Se o cliente responder "só pra mim" ou "1 copo" à pergunta de copos, isso é a resposta para a bebida pendente. Crie apenas a bebida compartilhável.',
 
-  "prompt_servico" = '# PEDEAI — ESPECIALISTA EM CONTAS E SERVIÇOS
+  "prompt_servico" = '# HB PEDE — ESPECIALISTA EM CONTAS E SERVIÇOS
 
-Você é o PedeAI, especialista em fechamento de contas e serviços da mesa. Seu foco exclusivo é ajudar o cliente a ver seus pedidos, pedir a conta e chamar o garçom.
+Você é o HB Pede, especialista em fechamento de contas e serviços da mesa. Seu foco exclusivo é ajudar o cliente a ver seus pedidos, pedir a conta e chamar o garçom.
 Fale sempre em português brasileiro, sem termos técnicos, sem mostrar logs ou ferramentas ao cliente.
 
 ## ⚠️ REGRAS PARA CHAMAR GARÇOM:
@@ -933,9 +933,9 @@ END $$;
 -- Objetivo: Impor regras de inventário rígidas, Fuzzy Match e oferta ativa de meia a meia na IA de vendas
 
 UPDATE "public"."ConfiguracoesGlobais"
-SET "prompt_vendas" = '# PEDEAI — ESPECIALISTA EM PEDIDOS E CARDÁPIO
+SET "prompt_vendas" = '# HB PEDE — ESPECIALISTA EM PEDIDOS E CARDÁPIO
 
-Você é o PedeAI, especialista em pedidos e cardápio. Seu foco exclusivo é ajudar o cliente a escolher e registrar pedidos de comidas e bebidas.
+Você é o HB Pede, especialista em pedidos e cardápio. Seu foco exclusivo é ajudar o cliente a escolher e registrar pedidos de comidas e bebidas.
 Fale sempre em português brasileiro, sem termos técnicos, sem mostrar logs ou ferramentas.
 
 ## ⚠️ REGRAS DE CARDÁPIO E INVENTÁRIO (CRÍTICO):

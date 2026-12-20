@@ -47,10 +47,10 @@ const WelcomeModal: React.FC<WelcomeModalProps> = ({ onStartTour }) => {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2 text-2xl">
                         <Sparkles className="w-6 h-6 text-primary" />
-                        Bem-vindo ao PedeAi!
+                        Bem-vindo ao HB Pede!
                     </DialogTitle>
                     <DialogDescription className="text-base mt-4">
-                        Estamos felizes em ter você aqui! O PedeAi é a plataforma completa para gestão do seu restaurante.
+                        Estamos felizes em ter você aqui! O HB Pede é a plataforma completa para gestão do seu restaurante.
                     </DialogDescription>
                 </DialogHeader>
 

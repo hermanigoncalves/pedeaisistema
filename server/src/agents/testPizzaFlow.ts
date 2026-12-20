@@ -2,7 +2,7 @@ import { runAgent } from './pedeaiAgent';
 import { UserData } from '../types';
 
 async function test() {
-  console.log('--- Iniciando Simulação do Agente PedeAI ---');
+  console.log('--- Iniciando Simulação do Agente HB Pede ---');
   
   const mockUser: UserData = {
     id: 9999, // ID fictício de teste

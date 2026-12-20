@@ -5,7 +5,7 @@ export const tourSteps: Step[] = [
         target: 'body',
         content: (
             <div>
-                <h2 className="text-xl font-bold mb-2">Bem-vindo ao PedeAi! 🎉</h2>
+                <h2 className="text-xl font-bold mb-2">Bem-vindo ao HB Pede! 🎉</h2>
                 <p>Vamos fazer um tour rápido pelas principais funcionalidades do sistema.</p>
             </div>
         ),

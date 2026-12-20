@@ -1,4 +1,4 @@
-# PedeAí — Agente Local de Impressão
+# HB Pede — Agente Local de Impressão
 
 Imprime automaticamente pedidos e fechamentos de conta **sem nenhum diálogo** diretamente em impressoras USB ou de rede.
 

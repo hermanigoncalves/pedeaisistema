@@ -219,7 +219,7 @@ export const useMensagens = (restaurantId: string | null, allowedContacts: { pho
 
                     // Dispara evento global para que ConversationsView atualize o chat ativo instantaneamente
                     try {
-                        window.dispatchEvent(new CustomEvent('pedeai-new-message', {
+                        window.dispatchEvent(new CustomEvent('hb-pede-new-message', {
                             detail: payload.new
                         }));
                     } catch (e) {

@@ -1,4 +1,4 @@
-import pedeaiLogo from '@/assets/pedeai-logo.png';
+import hbPedeLogo from '@/assets/hb-pede-logo.png';
 
 interface LogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -16,8 +16,8 @@ const Logo: React.FC<LogoProps> = ({ size = 'md', showText = true }) => {
   return (
     <div className="flex items-center gap-2">
       <img
-        src={pedeaiLogo}
-        alt="PedeAI Logo"
+        src={hbPedeLogo}
+        alt="HB Pede Logo"
         className={`${sizeClasses[size]} object-contain`}
       />
     </div>

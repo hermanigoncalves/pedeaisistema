@@ -1,15 +1,15 @@
 @echo off
-title PedeAi - Instalador do Agente de Impressao
+title HB Pede - Instalador do Agente de Impressao
 color 0E
 echo.
 echo  ====================================================
-echo   PedeAi - Instalador do Agente de Impressao Standalone
+echo   HB Pede - Instalador do Agente de Impressao Standalone
 echo  ====================================================
 echo.
 
 :: 1. Verificar existencia do executavel
-if not exist "pedeai-printer.exe" (
-    echo  ERRO: O arquivo 'pedeai-printer.exe' nao foi encontrado nesta pasta!
+if not exist "hb-pede-printer.exe" (
+    echo  ERRO: O arquivo 'hb-pede-printer.exe' nao foi encontrado nesta pasta!
     echo  Certifique-se de extrair todos os arquivos juntos antes de rodar o instalador.
     echo.
     pause

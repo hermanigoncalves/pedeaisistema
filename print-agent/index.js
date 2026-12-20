@@ -1,5 +1,5 @@
 /**
- * PedeAí — Agente Local de Impressão
+ * HB Pede — Agente Local de Impressão
  *
  * Conecta ao Supabase Realtime e imprime automaticamente:
  * - Novos pedidos → impressora de cozinha ou bar (por estação do item)
@@ -20,7 +20,7 @@ require('dotenv').config();
 const { createClient } = require('@supabase/supabase-js');
 const { ThermalPrinter, PrinterTypes, CharacterSet, BreakLine } = require('node-thermal-printer');
 
-// Credenciais padrão da plataforma PedeAí (usadas como fallback se não estiverem no .env)
+// Credenciais padrão da plataforma HB Pede (usadas como fallback se não estiverem no .env)
 const DEFAULT_SUPABASE_URL = 'https://ipyaxotvhahjyrgnkngu.supabase.co';
 const DEFAULT_SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlweWF4b3R2aGFoanlyZ25rbmd1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3Nzk1NDkwMiwiZXhwIjoyMDkzNTMwOTAyfQ.EzUfahzJUXIoUswLaZNmNMDk9fDrNz8G_a8qFaavjfE';
 
@@ -75,7 +75,7 @@ async function checkAndPromptConfig() {
   }
 
   console.log('\n====================================================');
-  console.log(' PedeAí - Configuração Inicial do Agente de Impressão');
+  console.log(' HB Pede - Configuração Inicial do Agente de Impressão');
   console.log('====================================================\n');
   console.log('⚠️  Nenhum ID de restaurante (RESTAURANTE_ID) foi configurado.');
   console.log('Você pode encontrar este ID no painel web ou nas tabelas do banco de dados.\n');
@@ -622,7 +622,7 @@ async function executeSinglePrintTask(task) {
           printer.drawLine();
           printer.alignCenter();
           printer.println('Obrigado pela preferenca!');
-          printer.println('Sistema PedeAi');
+          printer.println('Sistema HB Pede');
           printer.cut();
 
           try {
@@ -1139,7 +1139,7 @@ const HTML_TEMPLATE = `
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PedeAí — Agente de Impressão Local</title>
+  <title>HB Pede — Agente de Impressão Local</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -1158,7 +1158,7 @@ const HTML_TEMPLATE = `
           <i data-lucide="printer" class="w-6 h-6"></i>
         </div>
         <div>
-          <h1 class="text-lg font-bold tracking-tight">PedeAí</h1>
+          <h1 class="text-lg font-bold tracking-tight">HB Pede</h1>
           <p class="text-xs text-slate-400">Agente Local de Impressão</p>
         </div>
       </div>
@@ -1969,7 +1969,7 @@ async function printTestCupom(printerConfig, stationName) {
 
   printer.alignCenter();
   printer.bold(true);
-  printer.println('PEDEAI - TESTE DE IMPRESSAO');
+  printer.println('HB PEDE - TESTE DE IMPRESSAO');
   printer.bold(false);
   printer.println(dataStr);
   printer.drawLine();
@@ -1984,7 +1984,7 @@ async function printTestCupom(printerConfig, stationName) {
 
   printer.println('Se voce esta lendo esta mensagem, a sua');
   printer.println('impressora local foi configurada com');
-  printer.println('sucesso no Agente de Impressão PedeAí!');
+  printer.println('sucesso no Agente de Impressão HB Pede!');
   printer.drawLine();
 
   printer.alignCenter();
@@ -2052,7 +2052,7 @@ function setupWindowsStartup() {
  */
 async function startAgent() {
   console.log('\n====================================================');
-  console.log(' PedeAí - Agente Local de Impressão');
+  console.log(' HB Pede - Agente Local de Impressão');
   console.log('====================================================');
 
   // Iniciar servidor web de configuração

@@ -359,7 +359,7 @@ export const TvDashboardPage: React.FC = () => {
               </div>
 
               <div className="text-[11px] text-center text-slate-500 font-medium pt-1 flex-shrink-0">
-                PedeAí Digital • Atendimento Inteligente
+                HB Pede Digital • Atendimento Inteligente
               </div>
             </div>
 
