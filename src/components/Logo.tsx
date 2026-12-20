@@ -1,4 +1,4 @@
-import hbPedeLogo from '@/assets/hb-pede-logo.png';
+import hbPedeLogo from '@/assets/hb-pede-logo.svg';
 
 interface LogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
